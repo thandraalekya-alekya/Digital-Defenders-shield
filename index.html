@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Shield - Digital Scam Prevention</title>
+
+<!-- Tesseract.js for Real Client-Side Image OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+
+<style>
+
+/* =========================
+   BASIC (ORIGINAL STYLES)
+========================= */
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:#f4f7fb;
+    color:#1f2937;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+
+/* =========================
+   TOP HEADER
+========================= */
+
+.top-header{
+    width:100%;
+    height:70px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+    border-bottom:1px solid #e5e7eb;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:22px;
+    font-weight:bold;
+    color:#123b75;
+}
+
+.logo-icon{
+    font-size:28px;
+}
+
+.top-header nav{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.top-header nav a{
+    text-decoration:none;
+    color:#374151;
+    font-size:15px;
+    font-weight:600;
+}
+
+.top-header nav a:hover{
+    color:#087fc9;
+}
+
+/* Language selector & Header Controls */
+.lang-select{
+    padding:6px 10px;
+    border:1.5px solid #cbd5e1;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+    color:#123b75;
+    background:#f8fafc;
+    outline:none;
+    cursor:pointer;
+}
+
+.header-btn{
+    padding:6px 10px;
+    border:1.5px solid #cbd5e1;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:bold;
+    color:#123b75;
+    background:#f8fafc;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:4px;
+}
+
+.header-btn:hover{
+    background:#e2e8f0;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:16px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    background:linear-gradient(135deg,#123b75,#087fc9);
+    color:white;
+    padding:38px 30px;
+    border-radius:20px;
+    margin-top:10px;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+
+.hero small{
+    font-weight:bold;
+    letter-spacing:.5px;
+}
+
+.hero h1{
+    font-size:38px;
+    line-height:1.15;
+    margin:15px 0;
+}
+
+.hero h1 span{
+    color:#7dd3fc;
+}
+
+.hero p{
+    line-height:1.6;
+    max-width:750px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    background:white;
+    margin-top:20px;
+    padding:24px;
+    border-radius:18px;
+    box-shadow:0 4px 18px rgba(0,0,0,.08);
+}
+
+
+/* =========================
+   SCAM TYPES
+========================= */
+
+.types{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:10px;
+    margin:18px 0;
+}
+
+.type{
+    padding:14px 6px;
+    border:2px solid #e5e7eb;
+    border-radius:10px;
+    background:white;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.type:hover{
+    border-color:#087fc9;
+    transform:translateY(-2px);
+}
+
+.type.active{
+    border-color:#087fc9;
+    background:#eef8ff;
+}
+
+.type .icon{
+    display:block;
+    font-size:24px;
+    margin-bottom:7px;
+}
+
+
+/* =========================
+   TEXT AREA
+========================= */
+
+textarea{
+    width:100%;
+    min-height:150px;
+    padding:14px;
+    border:1px solid #cbd5e1;
+    border-radius:12px;
+    font-size:16px;
+    resize:vertical;
+    outline:none;
+}
+
+textarea:focus{
+    border-color:#087fc9;
+    box-shadow:0 0 0 3px rgba(8,127,201,.1);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-top:14px;
+}
+
+button{
+    font-family:inherit;
+    font-size:15px;
+    cursor:pointer;
+}
+
+#analyzeBtn{
+    flex:2;
+    background:#087fc9;
+    color:white;
+    border:0;
+    border-radius:10px;
+    padding:15px;
+    font-weight:bold;
+}
+
+#analyzeBtn:hover{
+    background:#066da9;
+}
+
+#voiceBtn{
+    flex:1.5;
+    background:#2563eb;
+    color:white;
+    border:0;
+    border-radius:10px;
+    padding:15px 18px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+}
+
+#voiceBtn:hover{
+    background:#1d4ed8;
+}
+
+#voiceBtn.listening{
+    background:#dc2626;
+    animation:pulseMic 1s infinite;
+}
+
+@keyframes pulseMic{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.03);}
+    100%{transform:scale(1);}
+}
+
+#clearBtn{
+    background:#eef1f5;
+    border:0;
+    border-radius:10px;
+    padding:15px 20px;
+}
+
+#clearBtn:hover{
+    background:#dfe5ec;
+}
+
+
+/* =========================
+   UPLOAD
+========================= */
+
+.upload{
+    margin-top:22px;
+    padding:24px;
+    text-align:center;
+    border:2px dashed #cbd5e1;
+    border-radius:14px;
+    background:#fafcff;
+}
+
+.upload label{
+    display:inline-block;
+    background:#087fc9;
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.upload label:hover{
+    background:#066da9;
+}
+
+#preview img{
+    display:block;
+    max-width:100%;
+    max-height:350px;
+    margin:18px auto;
+    border-radius:10px;
+}
+
+#imageAnalyze{
+    display:none;
+    margin:15px auto 0;
+    background:#123b75;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:12px 20px;
+    font-weight:bold;
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+#result{
+    display:none;
+}
+
+.result-row{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.circle{
+    width:145px;
+    height:145px;
+    min-width:145px;
+    border:10px solid #e53935;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.circle strong{
+    font-size:34px;
+}
+
+.circle span{
+    color:#555;
+}
+
+.progress{
+    height:14px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#bar{
+    height:100%;
+    width:0;
+    background:#e53935;
+    transition:width .5s;
+}
+
+#reasons li{
+    margin:10px 0;
+    line-height:1.5;
+}
+
+.advice{
+    margin-top:18px;
+    padding:16px;
+    background:#fff5e6;
+    border-left:5px solid #f59e0b;
+    border-radius:8px;
+}
+
+.emergency-actions{
+    display:flex;
+    margin-top:18px;
+}
+
+.btn-family-whatsapp{
+    width:100%;
+    background:#25D366;
+    color:white;
+    border:0;
+    border-radius:10px;
+    padding:15px;
+    font-weight:bold;
+    font-size:15px;
+}
+.btn-family-whatsapp:hover{ background:#20b858; }
+
+
+/* =========================
+   HISTORY
+========================= */
+
+.history-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 4px;
+    border-bottom:1px solid #eee;
+}
+
+.history-item small{
+    color:#777;
+}
+
+#clearHistory{
+    margin-top:12px;
+    background:none;
+    color:#d11a2a;
+    border:0;
+    font-weight:bold;
+}
+
+
+/* =========================
+   SAFETY CARDS
+========================= */
+
+.safe{
+    background:white;
+    padding:18px;
+    margin-top:12px;
+    border-radius:14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
+.safe h3{
+    margin-top:0;
+}
+
+
+/* =========================
+   REPORT
+========================= */
+
+.report{
+    margin-top:25px;
+    background:#fff0f0;
+    padding:20px;
+    border-radius:14px;
+    border:1px solid #ffd1d1;
+}
+
+#reportBtn{
+    width:100%;
+    padding:14px;
+    background:#d92727;
+    color:white;
+    border:0;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+#reportBtn:hover{
+    background:#b91c1c;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    text-align:center;
+    color:#777;
+    padding:25px 10px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+    .top-header{
+        padding:0 15px;
+    }
+
+    .top-header nav a{
+        display:none;
+    }
+
+    .types{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .result-row{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+}
+
+@media(max-width:430px){
+
+    .types{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero{
+        padding:28px 20px;
+    }
+
+    .hero h1{
+        font-size:27px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     TOP HEADER
+========================= -->
+
+<header class="top-header">
+
+    <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <span id="logoText">AI Shield</span>
+    </div>
+
+    <nav>
+        <!-- Trusted Family Contact Setup -->
+        <button id="familyBtn" class="header-btn" onclick="setupFamilyContact()" type="button">
+            👨‍👩‍👧 <span id="familyBtnText">Family</span>
+        </button>
+
+        <!-- Mute / Unmute Voice Toggle -->
+        <button id="muteBtn" class="header-btn" onclick="toggleMute()" type="button">
+            <span id="muteIcon">🔊</span>
+            <span id="muteText">Voice ON</span>
+        </button>
+
+        <!-- Language Selector Ordered: English -> Hindi -> Telugu -> Others -->
+        <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value, true)">
+            <option value="en-IN" selected>English</option>
+            <option value="hi-IN">हिन्दी (Hindi)</option>
+            <option value="te-IN">తెలుగు (Telugu)</option>
+            <option value="ta-IN">தமிழ் (Tamil)</option>
+            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml-IN">മലയാളം (Malayalam)</option>
+            <option value="bn-IN">বাংলা (Bengali)</option>
+            <option value="mr-IN">मराठी (Marathi)</option>
+            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+            <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+        </select>
+
+        <a href="#detector" id="navDetector">Scam Detector</a>
+        <a href="#history" id="navHistory">History</a>
+        <a href="#safety" id="navSafety">Safety</a>
+    </nav>
+
+</header>
+
+
+
+<div class="container">
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <small id="heroTag">
+        🛡️ AI-POWERED PROTECTION
+    </small>
+
+    <h1 id="heroTitle">
+        Detect scams before
+        <span>they harm you.</span>
+    </h1>
+
+    <p id="heroDesc">
+        Analyze suspicious SMS, WhatsApp messages,
+        emails, URLs, UPI/payment messages and
+        screenshots. AI Shield identifies common
+        scam indicators and provides an instant
+        risk score.
+    </p>
+
+</section>
+
+
+
+<!-- =========================
+     SCAM DETECTOR
+========================= -->
+
+<section
+    class="card"
+    id="detector"
+>
+
+    <h2 id="detectorTitle">
+        🔍 Scam Detector
+    </h2>
+
+    <p id="detectorSub">
+        Select the type of content and paste it below or tap the microphone to speak.
+    </p>
+
+
+    <!-- TYPES -->
+
+    <div class="types">
+
+        <div class="type active" data-type="SMS">
+            <span class="icon">📱</span>
+            <span class="type-name">SMS</span>
+        </div>
+
+        <div class="type" data-type="WhatsApp">
+            <span class="icon">💬</span>
+            <span class="type-name">WhatsApp</span>
+        </div>
+
+        <div class="type" data-type="Email">
+            <span class="icon">📧</span>
+            <span class="type-name">Email</span>
+        </div>
+
+        <div class="type" data-type="Website">
+            <span class="icon">🌐</span>
+            <span class="type-name">Website / URL</span>
+        </div>
+
+        <div class="type" data-type="UPI">
+            <span class="icon">💳</span>
+            <span class="type-name">UPI / Payment</span>
+        </div>
+
+        <div class="type" data-type="Call">
+            <span class="icon">📞</span>
+            <span class="type-name">Call</span>
+        </div>
+
+    </div>
+
+
+    <!-- TEXT -->
+
+    <textarea
+        id="message"
+        placeholder="Paste suspicious message here... or tap Voice Commander below to speak."
+    ></textarea>
+
+
+    <!-- BUTTONS WITH VISIBLE VOICE COMMANDER -->
+
+    <div class="buttons">
+
+        <button
+            id="analyzeBtn"
+            type="button"
+            onclick="analyzeMessage()"
+        >
+            🔍 Analyze for Scam
+        </button>
+
+        <!-- Big Voice Commander Button for Illiterates -->
+        <button
+            id="voiceBtn"
+            type="button"
+            onclick="startVoiceCheck()"
+        >
+            🎙️ <span id="voiceBtnLabel">Voice Speak</span>
+        </button>
+
+        <button
+            id="clearBtn"
+            type="button"
+            onclick="clearAll()"
+        >
+            🧹 Clear Text
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         SCREENSHOT UPLOAD
+    ========================= -->
+
+    <div class="upload">
+
+        <h3 id="uploadTitle">
+            🖼️ Upload Screenshot
+        </h3>
+
+        <p id="uploadDesc">
+            Upload a suspicious SMS,
+            WhatsApp or payment screenshot for instant OCR.
+        </p>
+
+        <label for="imageInput" id="uploadLabel">
+            📤 Choose Screenshot
+        </label>
+
+        <input
+            id="imageInput"
+            type="file"
+            accept="image/*"
+            hidden
+        >
+
+        <div id="preview"></div>
+
+        <button
+            id="imageAnalyze"
+            type="button"
+            onclick="analyzeMessage()"
+        >
+            🔍 Analyze Screenshot
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     RESULT
+========================= -->
+
+<section
+    class="card"
+    id="result"
+>
+
+    <div class="result-row">
+
+        <!-- SCORE -->
+
+        <div
+            class="circle"
+            id="circle"
+        >
+            <strong id="score">0%</strong>
+            <span id="scoreLabel">Risk</span>
+        </div>
+
+        <!-- RISK -->
+
+        <div style="width:100%">
+            <h2 id="riskTitle">HIGH RISK</h2>
+            <div class="progress">
+                <div id="bar"></div>
+            </div>
+            <p id="description"></p>
+        </div>
+
+    </div>
+
+    <h3 id="reasonsHeading">
+        💡 Why is this suspicious?
+    </h3>
+
+    <ul id="reasons"></ul>
+
+    <div class="advice">
+        <h3 id="adviceHeading">⚠️ Safety Advice</h3>
+        <p id="adviceText">
+            Do not click unknown links,
+            send money, or share OTPs,
+            passwords, PINs, CVV or banking
+            information.
+        </p>
+    </div>
+
+    <!-- FAMILY WHATSAPP EMERGENCY ALERT -->
+    <div class="emergency-actions">
+        <button class="btn-family-whatsapp" onclick="sendFamilyWhatsAppAlert()" type="button">
+            💬 <span id="familyAlertBtnText">Send WhatsApp Alert to Family</span>
+        </button>
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     HISTORY
+========================= -->
+
+<section
+    class="card"
+    id="history"
+>
+
+    <h2 id="historyTitle">
+        📋 MY SCAM HISTORY
+    </h2>
+
+    <p id="historyDesc">
+        Your recently analyzed suspicious content.
+    </p>
+
+    <div id="historyList"></div>
+
+    <button
+        id="clearHistory"
+        type="button"
+        onclick="clearHistoryAction()"
+    >
+        Clear History
+    </button>
+
+</section>
+
+
+
+<!-- =========================
+     SAFETY
+========================= -->
+
+<div id="safety">
+
+    <h2 id="safetyMainTitle">
+        🛡️ Stay Safe Online
+    </h2>
+
+    <div class="safe">
+        <h3 id="safe1Title">🔐 Protect OTP</h3>
+        <p id="safe1Desc">Never share OTPs with anyone. Entering a UPI PIN sends money, never receives it.</p>
+    </div>
+
+    <div class="safe">
+        <h3 id="safe2Title">🔗 Check Links</h3>
+        <p id="safe2Desc">Don't open suspicious links or install unverified APK files.</p>
+    </div>
+
+    <div class="safe">
+        <h3 id="safe3Title">💳 Verify Payments</h3>
+        <p id="safe3Desc">Check the receiver and never approve unknown collect requests.</p>
+    </div>
+
+    <div class="safe">
+        <h3 id="safe4Title">☎️ Question Callers</h3>
+        <p id="safe4Desc">Don't trust urgent callers claiming to be police or customs (Digital Arrest).</p>
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     REPORT
+========================= -->
+
+<div class="report">
+
+    <h2 id="reportTitle">
+        🚨 Found a scam?
+    </h2>
+
+    <p id="reportDesc">
+        Help protect others by reporting
+        suspicious content. (National Helpline: 1930)
+    </p>
+
+    <button
+        id="reportBtn"
+        type="button"
+        onclick="reportTo1930()"
+    >
+        🚨 Report Scam (1930 Call)
+    </button>
+
+</div>
+
+
+
+<!-- FOOTER -->
+
+<div class="footer" id="footerText">
+    🛡️ <b>AI Shield</b><br>
+    Digital Scam Prevention System
+</div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT: MULTILINGUAL LOCAL VOICE ENGINE
+========================================================= -->
+
+<script>
+"use strict";
+
+/* =========================
+   VARIABLES & STATE
+========================= */
+var selectedType = "SMS";
+var message = document.getElementById("message");
+var result = document.getElementById("result");
+var historyKey = "aiShieldHistory";
+var familyKey = "aiShieldFamilyPhone";
+var currentLang = "en-IN"; // Starts in English by default
+var isMuted = false;
+var recognition = null;
+var availableVoices = [];
+var lastScore = 0;
+var lastReasons = [];
+
+/* =========================================================
+   LOAD VOICE LIST FROM BROWSER
+========================================================= */
+function loadVoices(){
+    if('speechSynthesis' in window){
+        availableVoices = window.speechSynthesis.getVoices();
+    }
+}
+
+if('speechSynthesis' in window){
+    loadVoices();
+    if(window.speechSynthesis.onvoiceschanged !== undefined){
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+}
+
+/* =========================================================
+   11 COMPLETE NATIVE SCRIPT FULL-PAGE TRANSLATIONS
+========================================================= */
+var I18N = {
+    "en-IN": {
+        logo: "AI Shield", muteOn: "Voice ON", muteOff: "Muted",
+        navDetector: "Scam Detector", navHistory: "History", navSafety: "Safety",
+        heroTag: "🛡️ AI-POWERED PROTECTION", heroTitle: "Detect scams before <span>they harm you.</span>",
+        heroDesc: "Analyze suspicious SMS, WhatsApp messages, emails, URLs, UPI/payment messages and screenshots. AI Shield identifies common scam indicators and provides an instant risk score.",
+        detectorTitle: "🔍 Scam Detector", detectorSub: "Select the type of content and paste it below or tap the microphone to speak.",
+        placeholder: "Paste suspicious message here... or tap Voice Commander below to speak.",
+        analyzeBtn: "🔍 Analyze for Scam", voiceBtn: "🎙️ Voice Speak", clearBtn: "🧹 Clear Text",
+        uploadTitle: "🖼️ Upload Screenshot", uploadDesc: "Upload a suspicious SMS, WhatsApp or payment screenshot for instant OCR.",
+        uploadLabel: "📤 Choose Screenshot", imageAnalyzeBtn: "🔍 Analyze Screenshot", scoreLabel: "Risk",
+        reasonsHeading: "💡 Why is this suspicious?", adviceHeading: "⚠️ Safety Advice",
+        adviceText: "Do not click unknown links, send money, or share OTPs, passwords, PINs, CVV or banking information.",
+        historyTitle: "📋 MY SCAM HISTORY", historyDesc: "Your recently analyzed suspicious content.", clearHistoryBtn: "Clear History",
+        safetyMainTitle: "🛡️ Stay Safe Online", safe1Title: "🔐 Protect OTP", safe1Desc: "Never share OTPs with anyone. Entering a UPI PIN sends money, never receives it.",
+        safe2Title: "🔗 Check Links", safe2Desc: "Don't open suspicious links or install unverified APK files.",
+        safe3Title: "💳 Verify Payments", safe3Desc: "Check the receiver and never approve unknown collect requests.",
+        safe4Title: "☎️ Question Callers", safe4Desc: "Don't trust urgent callers claiming to be police or customs (Digital Arrest).",
+        reportTitle: "🚨 Found a scam?", reportDesc: "Help protect others by reporting suspicious content. (National Helpline: 1930)",
+        reportBtn: "🚨 Report Scam (1930 Call)", footerText: "🛡️ <b>AI Shield</b><br>Digital Scam Prevention System",
+        familyBtn: "Family", familyAlertBtn: "Send WhatsApp Alert to Family",
+        welcomeAudio: "English selected. Tap Voice button or paste message to check.",
+        listeningText: "🎙️ Listening... Speak now.",
+        riskHigh: "HIGH RISK", riskMed: "MEDIUM RISK", riskLow: "LOW RISK",
+        prefixRisk: "Risk level for this message is: ", prefixReason: "Because: ",
+        finalAdviceHigh: "Danger! Do not send money and never share OTP or PIN!",
+        finalAdviceMed: "Please be careful and verify the sender before responding.",
+        finalAdviceLow: "This looks safe. No major scam patterns detected."
+    },
+
+    "hi-IN": {
+        logo: "AI सुरक्षा कवच", muteOn: "आवाज चालू", muteOff: "आवाज बंद",
+        navDetector: "स्कैम डिटेक्टर", navHistory: "इतिहास", navSafety: "सुरक्षा",
+        heroTag: "🛡️ AI-आधारित सुरक्षा", heroTitle: "धोखाधड़ी से पहले ही <span>सावधान रहें।</span>",
+        heroDesc: "संदिग्ध SMS, व्हाट्सएप मैसेज, ईमेल, लिंक और स्क्रीनशॉट की जांच करें। AI शील्ड तुरंत फ्रॉड का पता लगाता है।",
+        detectorTitle: "🔍 स्कैम डिटेक्टर", detectorSub: "मैसेज नीचे पेस्ट करें या माइक दबाकर बोलें।",
+        placeholder: "संदिग्ध मैसेज यहाँ पेस्ट करें... या नीचे माइक बटन दबाकर बोलें।",
+        analyzeBtn: "🔍 फ्रॉड जांचें (Analyze)", voiceBtn: "🎙️ बोलकर बताएं (Voice)", clearBtn: "🧹 साफ करें (Clear)",
+        uploadTitle: "🖼️ स्क्रीनशॉट अपलोड करें (OCR)", uploadDesc: "संदिग्ध SMS, व्हाट्सएप या पेमेंट का स्क्रीनशॉट चुनें।",
+        uploadLabel: "📤 स्क्रीनशॉट चुनें", imageAnalyzeBtn: "🔍 स्क्रीनशॉट चेक करें", scoreLabel: "जोखिम",
+        reasonsHeading: "💡 यह संदिग्ध क्यों है?", adviceHeading: "⚠️ सुरक्षा सलाह",
+        adviceText: "किसी भी अनजान लिंक पर क्लिक न करें, पैसे न भेजें और OTP, पिन, पासवर्ड या बैंक विवरण साझा न करें।",
+        historyTitle: "📋 मेरा स्कैन इतिहास", historyDesc: "हाल ही में जांची गई सामग्री।", clearHistoryBtn: "इतिहास हटाएं",
+        safetyMainTitle: "🛡️ ऑनलाइन सुरक्षित रहें", safe1Title: "🔐 OTP सुरक्षित रखें", safe1Desc: "OTP किसी को न बताएं। UPI PIN डालने से पैसे कटते हैं।",
+        safe2Title: "🔗 लिंक की जांच करें", safe2Desc: "संदिग्ध लिंक या अनजान APK ऐप डाउनलोड न करें।",
+        safe3Title: "💳 भुगतान सत्यापित करें", safe3Desc: "पैसे भेजने से पहले पाने वाले का नाम जरूर जांचें।",
+        safe4Title: "☎️ कॉलर्स से सावधान", safe4Desc: "पुलिस या कस्टम अधिकारी बनकर डराने वाले कॉल से न डरें।",
+        reportTitle: "🚨 धोखाधड़ी मिली?", reportDesc: "राष्ट्रीय साइबर हेल्पलाइन 1930 पर तुरंत शिकायत दर्ज करें।",
+        reportBtn: "🚨 फ्रॉड रिपोर्ट करें (1930 Call)", footerText: "🛡️ <b>AI शील्ड</b><br>डिजिटल धोखाधड़ी रोकथाम प्रणाली",
+        familyBtn: "परिवार", familyAlertBtn: "परिवार को व्हाट्सएप भेजें",
+        welcomeAudio: "आपने हिन्दी चुनी है। जांच के लिए माइक दबाकर बोलें।",
+        listeningText: "🎙️ सुन रहे हैं... अब बोलिए।",
+        riskHigh: "उच्च खतरा (हाई रिस्क)", riskMed: "मध्यम खतरा", riskLow: "कम जोखिम (सुरक्षित)",
+        prefixRisk: "इस संदेश का जोखिम स्तर है: ", prefixReason: "कारण यह है कि: ",
+        finalAdviceHigh: "खतरा! पैसे बिल्कुल न भेजें और OTP या पिन किसी को न बताएं!",
+        finalAdviceMed: "सावधान रहें! पूरी जांच किए बिना कोई जानकारी न दें।",
+        finalAdviceLow: "यह संदेश सामान्य और सुरक्षित प्रतीत होता है।"
+    },
+
+    "te-IN": {
+        logo: "AI రక్షణ కవచం", muteOn: "వాయిస్ ON", muteOff: "వాయిస్ మ్యూట్",
+        navDetector: "మోసాల గుర్తింపు", navHistory: "చరిత్ర", navSafety: "భద్రత",
+        heroTag: "🛡️ కృత్రిమ మేధస్సు రక్షణ",
+        heroTitle: "మోసాలు మిమ్మల్ని దెబ్బతీయక ముందే <span>గుర్తించండి.</span>",
+        heroDesc: "అనుమానాస్పద SMS, వాట్సాప్ మెసేజ్‌లు, ఈమెయిల్‌లు, లింకులు మరియు స్క్రీన్‌షాట్‌లను తనిఖీ చేయండి. AI షీల్డ్ వెంటనే ప్రమాదాన్ని గుర్తిస్తుంది.",
+        detectorTitle: "🔍 స్కామ్ డిటెక్టర్",
+        detectorSub: "విషయాన్ని క్రింద పేస్ట్ చేయండి లేదా మైక్ నొక్కి మాట్లాడండి.",
+        placeholder: "అనుమానాస్పద మెసేజ్‌ను ఇక్కడ పేస్ట్ చేయండి... లేదా క్రింద ఉన్న మైక్ బటన్ నొక్కి మాట్లాడండి.",
+        analyzeBtn: "🔍 తనిఖీ చేయండి (Analyze)", voiceBtn: "🎙️ మాట్లాడండి (Voice)", clearBtn: "🧹 క్లియర్ (Clear)",
+        uploadTitle: "🖼️ స్క్రీన్‌షాట్ అప్‌లోడ్ (OCR)", uploadDesc: "అనుమానాస్పద SMS, వాట్సాప్ లేదా చెల్లింపు స్క్రీన్‌షాట్‌ను అప్‌లోడ్ చేయండి.",
+        uploadLabel: "📤 స్క్రీన్‌షాట్ ఎంచుకోండి", imageAnalyzeBtn: "🔍 స్క్రీన్‌షాట్ తనిఖీ చేయండి", scoreLabel: "ప్రమాదం",
+        reasonsHeading: "💡 ఇది ఎందుకు అనుమానాస్పదంగా ఉంది?", adviceHeading: "⚠️ భద్రతా సలహా",
+        adviceText: "తెలియని లింక్‌లను క్లిక్ చేయవద్దు, డబ్బు పంపవద్దు మరియు OTP, పాస్‌వర్డ్, PIN లేదా బ్యాంక్ వివరాలను ఎవరితోనూ పంచుకోవద్దు.",
+        historyTitle: "📋 నా స్కామ్ చరిత్ర", historyDesc: "మీరు ఇటీవల తనిఖీ చేసిన విషయాలు.", clearHistoryBtn: "చరిత్రను తొలగించండి",
+        safetyMainTitle: "🛡️ ఆన్‌లైన్‌లో సురక్షితంగా ఉండండి",
+        safe1Title: "🔐 OTPని రక్షించండి", safe1Desc: "OTPని ఎవరికీ చెప్పవద్దు. UPI PIN నమోదు చేస్తే డబ్బులు కట్ అవుతాయి.",
+        safe2Title: "🔗 లింకులను తనిఖీ చేయండి", safe2Desc: "అనుమానాస్పద లింకులు లేదా తెలియని APK ఫైళ్లను డౌన్‌లోడ్ చేయవద్దు.",
+        safe3Title: "💳 చెల్లింపులను ధృవీకరించండి", safe3Desc: "డబ్బు పంపే ముందు రిసీవర్ పేరును సరిచూసుకోండి.",
+        safe4Title: "☎️ కాలర్లను ప్రశ్నించండి", safe4Desc: "పోలీస్ లేదా కస్టమ్స్ పేరుతో బెదిరించే కాల్స్‌ను (డిజిటల్ అరెస్ట్) నమ్మవద్దు.",
+        reportTitle: "🚨 మోసం జరిగిందా?", reportDesc: "జాతీయ సైబర్ క్రైమ్ హెల్ప్‌లైన్ 1930 ద్వారా ఫిర్యాదు చేయండి.",
+        reportBtn: "🚨 స్కామ్ రిపోర్ట్ చేయండి (1930 Call)", footerText: "🛡️ <b>AI షీల్డ్</b><br>డిజిటల్ స్కామ్ నివారణ వ్యవస్థ",
+        familyBtn: "కుటుంబం", familyAlertBtn: "కుటుంబానికి వాట్సాప్ పంపండి",
+        welcomeAudio: "మీరు తెలుగు ఎంచుకున్నారు. మోసాలను తనిఖీ చేయడానికి మైక్ నొక్కి మాట్లాడండి.",
+        listeningText: "🎙️ వింటున్నాము... ఇప్పుడు మాట్లాడండి.",
+        riskHigh: "అధిక ప్రమాదం", riskMed: "మధ్యస్థ ప్రమాదం", riskLow: "తక్కువ ప్రమాదం",
+        prefixRisk: "ఈ సందేశం ప్రమాద స్థాయి: ", prefixReason: "ఎందుకంటే: ",
+        finalAdviceHigh: "జాగ్రత్త! డబ్బులు పంపకండి, OTP లేదా పిన్ ఎవరికీ చెప్పవద్దు!",
+        finalAdviceMed: "జాగ్రత్తగా ఉండండి! ధృవీకరించుకోకుండా ఎవరికీ వివరాలు ఇవ్వకండి.",
+        finalAdviceLow: "ఇది సురక్షితంగా కనిపిస్తోంది. అయినా జాగ్రత్తగా ఉండండి."
+    },
+
+    "ta-IN": {
+        logo: "AI பாதுகாப்பு கவசம்", muteOn: "குரல் ஆன்", muteOff: "குரல் ஆஃப்",
+        navDetector: "மோசடி கண்டறிதல்", navHistory: "வரலாறு", navSafety: "பாதுகாப்பு",
+        heroTag: "🛡️ AI பாதுகாப்பு", heroTitle: "மோசடிகளில் இருந்து <span>பாதுகாக்கவும்.</span>",
+        heroDesc: "SMS, வாட்ஸ்அப் செய்திகள், லிங்க்குகள் மற்றும் ஸ்கிரீன்ஷாட்களை சோதிக்கவும்.",
+        detectorTitle: "🔍 மோசடி கண்டறிதல்", detectorSub: "செய்தியை உள்ளிடவும் அல்லது மைக் அழுத்தி பேசவும்.",
+        placeholder: "செய்தியை இங்கே ஒட்டவும்... அல்லது மைக் அழுத்தி பேசவும்.",
+        analyzeBtn: "🔍 சோதிக்கவும் (Analyze)", voiceBtn: "🎙️ பேசுங்கள் (Voice)", clearBtn: "🧹 அழிக்கவும் (Clear)",
+        uploadTitle: "🖼️ ஸ்கிரீன்ஷாட் பதிவேற்றவும்", uploadDesc: "ஸ்கிரீன்ஷாட்டை பதிவேற்றவும்.",
+        uploadLabel: "📤 படம் தேர்வு செய்க", imageAnalyzeBtn: "🔍 படத்தை சோதிக்கவும்", scoreLabel: "ஆபத்து",
+        reasonsHeading: "💡 இது ஏன் சந்தேகத்திற்குரியது?", adviceHeading: "⚠️ பாதுகாப்பு ஆலோசனை",
+        adviceText: "தெரியாத லிங்க்களை கிளிக் செய்யாதீர்கள், பணம் அனுப்பாதீர்கள் மற்றும் OTP பகிராதீர்கள்.",
+        historyTitle: "📋 எனது வரலாறு", historyDesc: "சமீபத்தில் சோதிக்கப்பட்டவை.", clearHistoryBtn: "வரலாற்றை அழிக்கவும்",
+        safetyMainTitle: "🛡️ இணைய பாதுகாப்பு", safe1Title: "🔐 OTP பாதுகாப்பு", safe1Desc: "OTP எவருக்கும் தர வேண்டாம்.",
+        safe2Title: "🔗 லிங்க் சோதனை", safe2Desc: "APK செயலிகளை தரவிறக்காதீர்கள்.",
+        safe3Title: "💳 கட்டண சரிபார்ப்பு", safe3Desc: "பணம் அனுப்பும் முன் பெயரை சரிபார்க்கவும்.",
+        safe4Title: "☎️ போலி அழைப்புகள்", safe4Desc: "மிரட்டல் அழைப்புகளை நம்பாதீர்கள்.",
+        reportTitle: "🚨 மோசடி நடந்ததா?", reportDesc: "சைபர் உதவி எண் 1930-ல் புகார் அளிக்கவும்.",
+        reportBtn: "🚨 மோசடி புகார் (1930 Call)", footerText: "🛡️ <b>AI ஷீல்ட்</b>",
+        familyBtn: "குடும்பம்", familyAlertBtn: "வாட்ஸ்அப் அனுப்பவும்",
+        welcomeAudio: "தமிழில் பேச மைக் பட்டனை அழுத்தவும்.", listeningText: "🎙️ கேட்கிறது... பேசுங்கள்.",
+        riskHigh: "அதிக ஆபத்து", riskMed: "நடுத்தர ஆபத்து", riskLow: "குறைந்த ஆபத்து",
+        prefixRisk: "இந்த செய்தியின் ஆபத்து அளவு: ", prefixReason: "ஏனெனில்: ",
+        finalAdviceHigh: "ஆபத்து! பணம் அனுப்பாதீர்கள் மற்றும் OTP பகிராதீர்கள்!",
+        finalAdviceMed: "கவனமாக இருங்கள்! சரிபார்க்காமல் விவரங்களை பகிர வேண்டாம்.",
+        finalAdviceLow: "இது பாதுகாப்பாக தெரிகிறது."
+    },
+
+    "kn-IN": {
+        logo: "AI ರಕ್ಷಣಾ ಕವಚ", muteOn: "ಧ್ವನಿ ಆನ್", muteOff: "ಧ್ವನಿ ಆಫ್",
+        navDetector: "ವಂಚನೆ ಪತ್ತೆ", navHistory: "ಇತಿಹಾಸ", navSafety: "ಸುರಕ್ಷತೆ",
+        heroTag: "🛡️ AI ರಕ್ಷಣೆ", heroTitle: "ವಂಚನೆಗಳಿಂದ <span>ಸುರಕ್ಷಿತವಾಗಿರಿ.</span>",
+        heroDesc: "SMS, ವಾಟ್ಸಾಪ್ ಸಂದೇಶಗಳು, ಲಿಂಕ್‌ಗಳು ಮತ್ತು ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+        detectorTitle: "🔍 ಸ್ಕ್ಯಾಮ್ ಡಿಟೆಕ್ಟರ್", detectorSub: "ಸಂದೇಶವನ್ನು ಪೇಸ್ಟ್ ಮಾಡಿ ಅಥವಾ ಮೈಕ್ ಒತ್ತಿ ಮಾತನಾಡಿ.",
+        placeholder: "ಸಂದೇಹಾಸ್ಪದ ಸಂದೇಶವನ್ನು ಇಲ್ಲಿ ಹಾಕಿ... ಅಥವಾ ಮೈಕ್ ಒತ್ತಿ ಮಾತನಾಡಿ.",
+        analyzeBtn: "🔍 ಪರಿಶೀಲಿಸಿ (Analyze)", voiceBtn: "🎙️ ಮಾತನಾಡಿ (Voice)", clearBtn: "🧹 ಅಳಿಸಿ (Clear)",
+        uploadTitle: "🖼️ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅಪ್‌ಲೋಡ್", uploadDesc: "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಆಯ್ಕೆಮಾಡಿ.",
+        uploadLabel: "📤 ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ", imageAnalyzeBtn: "🔍 ಫೋಟೋ ಪರಿಶೀಲಿಸಿ", scoreLabel: "ಅಪಾಯ",
+        reasonsHeading: "💡 ಇದು ಏಕೆ ಅನುಮಾನಾಸ್ಪದವಾಗಿದೆ?", adviceHeading: "⚠️ ಸುರಕ್ಷತಾ ಸಲಹೆ",
+        adviceText: "ಅಪರಿಚಿತ ಲಿಂಕ್‌ಗಳನ್ನು ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ, ಹಣ ಕಳುಹಿಸಬೇಡಿ ಮತ್ತು OTP ಅಥವಾ PIN ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
+        historyTitle: "📋 ಇತಿಹಾಸ", historyDesc: "ಇತ್ತೀಚೆಗೆ ಪರಿಶೀಲಿಸಿದ ಸಂದೇಶಗಳು.", clearHistoryBtn: "ಇತಿಹಾಸ ಅಳಿಸಿ",
+        safetyMainTitle: "🛡️ ಸುರಕ್ಷತೆಯ ನಿಯಮಗಳು", safe1Title: "🔐 OTP ರಕ್ಷಿಸಿ", safe1Desc: "OTP ಯಾರಿಗೂ ನೀಡಬೇಡಿ.",
+        safe2Title: "🔗 ಲಿಂಕ್‌ಗಳು", safe2Desc: "ಅಪರಿಚಿತ APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ.", safe3Title: "💳 ಪಾವತಿ", safe3Desc: "ಹಣ ಕಳುಹಿಸುವ ಮುನ್ನ ಹೆಸರನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+        safe4Title: "☎️ ಕರೆಗಳ ಎಚ್ಚರ", safe4Desc: "ನಕಲಿ ಪೊಲೀಸ್ ಕರೆಗಳಿಗೆ ಹೆದರಬೇಡಿ.", reportTitle: "🚨 ವಂಚನೆ ನಡೆದಿದೆಯೇ?",
+        reportDesc: "ಸಹಾಯವಾಣಿ 1930 ಗೆ ದೂರು ನೀಡಿ.", reportBtn: "🚨 ದೂರು ನೀಡಿ (1930 Call)", footerText: "🛡️ <b>AI ಶೀಲ್ಡ್</b>",
+        familyBtn: "ಕುಟುಂಬ", familyAlertBtn: "ವಾಟ್ಸಾಪ್ ಕಳುಹಿಸಿ",
+        welcomeAudio: "ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಲು ಮೈಕ್ ಒತ್ತಿರಿ.", listeningText: "🎙️ ಆಲಿಸಲಾಗುತ್ತಿದೆ... ಮಾತನಾಡಿ.",
+        riskHigh: "ಹೆಚ್ಚಿನ ಅಪಾಯ", riskMed: "ಮಧ್ಯಮ ಅಪಾಯ", riskLow: "ಕಡಿಮೆ ಅಪಾಯ",
+        prefixRisk: "ಈ ಸಂದೇಶದ ಅಪಾಯದ ಮಟ್ಟ: ", prefixReason: "ಏಕೆಂದರೆ: ",
+        finalAdviceHigh: "ಎಚ್ಚರಿಕೆ! ಹಣ ಕಳುಹಿಸಬೇಡಿ ಮತ್ತು OTP ಅಥವಾ PIN ಯಾರಿಗೂ ನೀಡಬೇಡಿ!",
+        finalAdviceMed: "ಜಾಗರೂಕರಾಗಿರಿ! ಪರಿಶೀಲಿಸದೆ ಯಾವುದೇ ಮಾಹಿತಿ ನೀಡಬೇಡಿ.",
+        finalAdviceLow: "ಇದು ಸುರಕ್ಷಿತವಾಗಿ ಕಾಣುತ್ತದೆ."
+    },
+
+    "ml-IN": {
+        logo: "AI സുരക്ഷാ കവചം", muteOn: "ശബ്ദം ഓൺ", muteOff: "ശബ്ദം ഓഫ്",
+        navDetector: "തട്ടിപ്പ് കണ്ടെത്തൽ", navHistory: "ചരിത്രം", navSafety: "സുരക്ഷ",
+        heroTag: "🛡️ AI സുരക്ഷ", heroTitle: "തട്ടിപ്പുകളിൽ നിന്ന് <span>രക്ഷപ്പെടുക.</span>",
+        heroDesc: "SMS, വാട്ട്‌സ്ആപ്പ് സന്ദേശങ്ങൾ, ലിങ്കുകൾ എന്നിവ പരിശോധിക്കുക.",
+        detectorTitle: "🔍 സ്കാം ഡിറ്റക്ടർ", detectorSub: "സന്ദേശം നൽകുക അല്ലെങ്കിൽ സംസാരിക്കുക.",
+        placeholder: "സന്ദേശം നൽകുക അല്ലെങ്കിൽ സംസാരിക്കുക...", analyzeBtn: "🔍 പരിശോധിക്കുക",
+        voiceBtn: "🎙️ സംസാരിക്കുക", clearBtn: "🧹 മായ്‌ക്കുക", uploadTitle: "🖼️ സ്ക്രീൻഷോട്ട്",
+        uploadDesc: "സ്ക്രീൻഷോട്ട് തിരഞ്ഞെടുക്കുക.", uploadLabel: "📤 ഫോട്ടോ തിരഞ്ഞെടുക്കുക", imageAnalyzeBtn: "🔍 പരിശോധിക്കുക",
+        scoreLabel: "അപകടം", reasonsHeading: "💡 എന്തുകൊണ്ട് സംശയം?", adviceHeading: "⚠️ നിർദ്ദേശം",
+        adviceText: "ലിങ്കുകളിൽ ക്ലിക്ക് ചെയ്യരുത്, OTP പങ്കിടരുത്.", historyTitle: "📋 ചരിത്രം",
+        historyDesc: "പരിശോധിച്ച വിവരങ്ങൾ.", clearHistoryBtn: "മായ്ക്കുക", safetyMainTitle: "🛡️ സുരക്ഷ",
+        safe1Title: "🔐 OTP", safe1Desc: "OTP നൽകരുത്.", safe2Title: "🔗 ലിങ്കുകൾ", safe2Desc: "APK ഡൗൺലോഡ് ചെയ്യരുത്.",
+        safe3Title: "💳 പേയ്‌മെന്റ്", safe3Desc: "ഉറപ്പാക്കുക.", safe4Title: "☎️ കോളുകൾ", safe4Desc: "വിശ്വസിക്കരുത്.",
+        reportTitle: "🚨 തട്ടിപ്പ്?", reportDesc: "1930-ൽ വിളിക്കുക.", reportBtn: "🚨 റിപ്പോർട്ട് (1930)",
+        footerText: "🛡️ <b>AI ഷീൽഡ്</b>", familyBtn: "കുടുംബം", familyAlertBtn: "വാട്സ്ആപ്പ് സന്ദേശം",
+        welcomeAudio: "സംസാരിക്കാൻ മൈക്ക് അമർത്തുക.", listeningText: "🎙️ കേൾക്കുന്നു...",
+        riskHigh: "വളരെ അപകടകരം", riskMed: "ഇടത്തരം അപകടം", riskLow: "സുരക്ഷിതം",
+        prefixRisk: "അപകട സാധ്യത: ", prefixReason: "കാരണം: ",
+        finalAdviceHigh: "പണം അയക്കരുത്, OTP കൈമാറരുത്!", finalAdviceMed: "ശ്രദ്ധിക്കുക.", finalAdviceLow: "സുരക്ഷിതമാണ്."
+    },
+
+    "bn-IN": {
+        logo: "AI সুরক্ষা কবচ", muteOn: "ভয়েস অন", muteOff: "ভয়েস বন্ধ",
+        navDetector: "প্রতারণা যাচাই", navHistory: "ইতিহাস", navSafety: "সুরক্ষা",
+        heroTag: "🛡️ AI সুরক্ষা", heroTitle: "প্রতারণা থেকে <span>নিরাপদ থাকুন।</span>",
+        heroDesc: "SMS, হোয়াটসঅ্যাপ মেসেজ এবং লিংক পরীক্ষা করুন।",
+        detectorTitle: "🔍 স্ক্যাম ডিটেক্টর", detectorSub: "বার্তা লিখুন বা বলুন।",
+        placeholder: "বার্তা দিন বা কথা বলুন...", analyzeBtn: "🔍 যাচাই করুন",
+        voiceBtn: "🎙️ বলুন (Voice)", clearBtn: "🧹 মুছুন", uploadTitle: "🖼️ স্ক্রিনশট",
+        uploadDesc: "স্ক্রিনশট বাছুন।", uploadLabel: "📤 ছবি দিন", imageAnalyzeBtn: "🔍 ছবি যাচাই",
+        scoreLabel: "ঝুঁকি", reasonsHeading: "💡 এটি কেন সন্দেহজনক?", adviceHeading: "⚠️ পরামর্শ",
+        adviceText: "কোন লিংকে ক্লিক করবেন না, OTP কাউকে দেবেন না।", historyTitle: "📋 ইতিহাস",
+        historyDesc: "যাচাই করা তথ্য।", clearHistoryBtn: "মুছুন", safetyMainTitle: "🛡️ সুরক্ষা",
+        safe1Title: "🔐 OTP সুরক্ষা", safe1Desc: "OTP গোপন রাখুন।", safe2Title: "🔗 লিংক", safe2Desc: "APK নামাবেন না।",
+        safe3Title: "💳 লেনদেন", safe3Desc: "নাম যাচাই করুন।", safe4Title: "☎️ ভুয়া কল", safe4Desc: "ভয় পাবেন না।",
+        reportTitle: "🚨 প্রতারণা?", reportDesc: "1930 নম্বরে জানান।", reportBtn: "🚨 অভিযোগ (1930)",
+        footerText: "🛡️ <b>AI শিল্ড</b>", familyBtn: "পরিবার", familyAlertBtn: "হোয়াটসঅ্যাপ পাঠান",
+        welcomeAudio: "কথা বলতে মাইক চাপুন।", listeningText: "🎙️ শুনছি...",
+        riskHigh: "উচ্চ ঝুঁকি (বিপদ)", riskMed: "মাঝারি ঝুঁকি", riskLow: "নিরাপদ",
+        prefixRisk: "ঝুঁকির মাত্রা: ", prefixReason: "কারণ: ",
+        finalAdviceHigh: "সাবধান! টাকা পাঠাবেন না এবং OTP কাউকে দেবেন না!", finalAdviceMed: "সতর্ক থাকুন।", finalAdviceLow: "এটি নিরাপদ।"
+    },
+
+    "mr-IN": {
+        logo: "AI सुरक्षा कवच", muteOn: "आवाज सुरू", muteOff: "आवाज बंद",
+        navDetector: "फसवणूक तपासणी", navHistory: "इतिहास", navSafety: "सुरक्षा",
+        heroTag: "🛡️ AI सुरक्षा", heroTitle: "फसवणुकीपासून <span>सावध राहा.</span>",
+        heroDesc: "संशयास्पद SMS आणि मेसेज तपासा.", detectorTitle: "🔍 स्कॅम डिटेक्टर",
+        detectorSub: "मेसेज पेस्ट करा किंवा बोला.", placeholder: "मेसेज टाका किंवा बोला...",
+        analyzeBtn: "🔍 तपासा", voiceBtn: "🎙️ बोला (Voice)", clearBtn: "🧹 साफ करा",
+        uploadTitle: "🖼️ स्क्रीनशॉट", uploadDesc: "स्क्रीनशॉट निवडा.", uploadLabel: "📤 फोटो निवडा",
+        imageAnalyzeBtn: "🔍 फोटो तपासा", scoreLabel: "धोका", reasonsHeading: "💡 हे का संशयास्पद आहे?",
+        adviceHeading: "⚠️ सल्ला", adviceText: "लिंकवर क्लिक करू नका, OTP देऊ नका.",
+        historyTitle: "📋 इतिहास", historyDesc: "तपासलेले मेसेज.", clearHistoryBtn: "इतिहास हटवा",
+        safetyMainTitle: "🛡️ सुरक्षितता", safe1Title: "🔐 OTP", safe1Desc: "OTP सांगू नका.",
+        safe2Title: "🔗 लिंक्स", safe2Desc: "APK डाउनलोड करू नका.", safe3Title: "💳 पेमेंट", safe3Desc: "नाव तपासा.",
+        safe4Title: "☎️ कॉल्स", safe4Desc: "घाबरू नका.", reportTitle: "🚨 फसवणूक?",
+        reportDesc: "1930 वर तक्रार करा.", reportBtn: "🚨 तक्रार (1930)", footerText: "🛡️ <b>AI शील्ड</b>",
+        familyBtn: "कुटुंब", familyAlertBtn: "व्हॉट्सॲप पाठवा",
+        welcomeAudio: "बोलण्यासाठी माइक दाबा.", listeningText: "🎙️ ऐकत आहोत...",
+        riskHigh: "उच्च धोका", riskMed: "मध्यम धोका", riskLow: "सुरक्षित",
+        prefixRisk: "धोका स्तर आहे: ", prefixReason: "कारण: ",
+        finalAdviceHigh: "सावधान! पैसे पाठवू नका आणि OTP देऊ नका!", finalAdviceMed: "सावध राहा.", finalAdviceLow: "हा संदेश सुरक्षित आहे."
+    },
+
+    "gu-IN": {
+        logo: "AI સુરક્ષા કવચ", muteOn: "અવાજ ચાલુ", muteOff: "અવાજ બંધ",
+        navDetector: "છેતરપિંડી તપાસ", navHistory: "ઇતિહાસ", navSafety: "સુરક્ષા",
+        heroTag: "🛡️ AI પ્રોટેક્શન", heroTitle: "છેતરપિંડીથી <span>સાવચેત રહો.</span>",
+        heroDesc: "SMS અને વોટ્સએપ મેસેજ તપાસો.", detectorTitle: "🔍 સ્કેમ ડિટેક્ટર",
+        detectorSub: "મેસેજ લખો અથવા બોલો.", placeholder: "મેસેજ લખો અથવા બોલો...",
+        analyzeBtn: "🔍 તપાસો", voiceBtn: "🎙️ બોલો (Voice)", clearBtn: "🧹 સાફ કરો",
+        uploadTitle: "🖼️ સ્ક્રીનશોટ", uploadDesc: "સ્ક્રીનશોટ પસંદ કરો.", uploadLabel: "📤 ફોટો પસંદ કરો",
+        imageAnalyzeBtn: "🔍 ફોટો તપાસો", scoreLabel: "જોખમ", reasonsHeading: "💡 કેમ શંકાસ્પદ છે?",
+        adviceHeading: "⚠️ સલાહ", adviceText: "લિંક પર ક્લિક ન કરો, OTP ન આપો.",
+        historyTitle: "📋 ઇતિહાસ", historyDesc: "ચકાસાયેલ મેસેજ.", clearHistoryBtn: "સાફ કરો",
+        safetyMainTitle: "🛡️ સાયબર સુરક્ષા", safe1Title: "🔐 OTP", safe1Desc: "OTP ન આપો.",
+        safe2Title: "🔗 લિંક્સ", safe2Desc: "APK એપ ન લો.", safe3Title: "💳 પેમેન્ટ", safe3Desc: "નામ ચકાસો.",
+        safe4Title: "☎️ કોલ્સ", safe4Desc: "ડરશો નહીં.", reportTitle: "🚨 ફ્રોડ?",
+        reportDesc: "1930 પર કૉલ કરો.", reportBtn: "🚨 ફરિયાદ (1930)", footerText: "🛡️ <b>AI શિલ્ડ</b>",
+        familyBtn: "પરિવાર", familyAlertBtn: "વોટ્સએપ મોકલો",
+        welcomeAudio: "બોલવા માટે માઇક દબાવો.", listeningText: "🎙️ સાંભળી રહ્યા છીએ...",
+        riskHigh: "મોટો ખતરો", riskMed: "મધ્યમ જોખમ", riskLow: "સુરક્ષિત",
+        prefixRisk: "જોખમ સ્તર છે: ", prefixReason: "કારણ કે: ",
+        finalAdviceHigh: "ચેતવણી! પૈસા ન મોકલો અને OTP ન આપો!", finalAdviceMed: "સાવધાન રહો.", finalAdviceLow: "આ સંદેશ સુરક્ષિત છે."
+    },
+
+    "pa-IN": {
+        logo: "AI ਸੁਰੱਖਿਆ ਕਵਚ", muteOn: "ਆਵਾਜ਼ ਚਾਲੂ", muteOff: "ਆਵਾਜ਼ ਬੰਦ",
+        navDetector: "ਧੋਖਾਧੜੀ ਜਾਂਚ", navHistory: "ਇਤਿਹਾਸ", navSafety: "ਸੁਰੱਖਿਆ",
+        heroTag: "🛡️ AI ਸੁਰੱਖਿਆ", heroTitle: "ਧੋਖਾਧੜੀ ਤੋਂ <span>ਬਚੋ।</span>",
+        heroDesc: "SMS ਅਤੇ ਵਟਸਐਪ ਸੁਨੇਹੇ ਚੈੱਕ ਕਰੋ।", detectorTitle: "🔍 ਸਕੈਮ ਡਿਟੈਕਟਰ",
+        detectorSub: "ਸੁਨੇਹਾ ਪਾਓ ਜਾਂ ਬੋਲੋ।", placeholder: "ਸੁਨੇਹਾ ਲਿਖੋ ਜਾਂ ਬੋਲੋ...",
+        analyzeBtn: "🔍 ਜਾਂਚ ਕਰੋ", voiceBtn: "🎙️ ਬੋਲੋ (Voice)", clearBtn: "🧹 ਸਾਫ਼ ਕਰੋ",
+        uploadTitle: "🖼️ ਸਕ੍ਰੀਨਸ਼ੌਟ", uploadDesc: "ਸਕ੍ਰੀਨਸ਼ੌਟ ਚੁਣੋ।", uploadLabel: "📤 ਫੋਟੋ ਚੁਣੋ",
+        imageAnalyzeBtn: "🔍 ਫੋਟੋ ਜਾਂਚੋ", scoreLabel: "ਖ਼ਤਰਾ", reasonsHeading: "💡 ਇਹ ਸ਼ੱਕੀ ਕਿਉਂ ਹੈ?",
+        adviceHeading: "⚠️ ਸਲਾਹ", adviceText: "ਲਿੰਕ 'ਤੇ ਕਲਿੱਕ ਨਾ ਕਰੋ, OTP ਨਾ ਦੱਸੋ।",
+        historyTitle: "📋 ਇਤਿਹਾਸ", historyDesc: "ਜਾਂਚੇ ਗਏ ਸੁਨੇਹੇ।", clearHistoryBtn: "ਸਾਫ਼ ਕਰੋ",
+        safetyMainTitle: "🛡️ ਆਨਲਾਈਨ ਸੁਰੱਖਿਆ", safe1Title: "🔐 OTP", safe1Desc: "OTP ਨਾ ਦਿਓ।",
+        safe2Title: "🔗 ਲਿੰਕਸ", safe2Desc: "APK ਡਾਊਨਲੋਡ ਨਾ ਕਰੋ।", safe3Title: "💳 ਭੁਗਤਾਨ", safe3Desc: "ਨਾਮ ਜਾਂਚੋ।",
+        safe4Title: "☎️ ਕਾਲਾਂ", safe4Desc: "ਡਰੋ ਨਾ।", reportTitle: "🚨 ਧੋਖਾਧੜੀ?",
+        reportDesc: "1930 'ਤੇ ਸ਼ਿਕਾਇਤ ਕਰੋ।", reportBtn: "🚨 ਰਿਪੋਰਟ (1930)", footerText: "🛡️ <b>AI ਸ਼ੀਲਡ</b>",
+        familyBtn: "ਪਰਿਵਾਰ", familyAlertBtn: "ਵਟਸਐਪ ਭੇਜੋ",
+        welcomeAudio: "ਬੋਲਣ ਲਈ ਮਾਈਕ ਦਬਾਓ।", listeningText: "🎙️ ਸੁਣ ਰਹੇ ਹਾਂ...",
+        riskHigh: "ਵੱਡਾ ਖ਼ਤਰਾ", riskMed: "ਦਰਮਿਆਨਾ ਖ਼ਤਰਾ", riskLow: "ਸੁਰੱਖਿਅਤ",
+        prefixRisk: "ਖ਼ਤਰਾ ਪੱਧਰ ਹੈ: ", prefixReason: "ਕਾਰਨ: ",
+        finalAdviceHigh: "ਸਾਵਧਾਨ! ਪੈਸੇ ਨਾ ਭੇਜੋ ਅਤੇ OTP ਨਾ ਦੱਸੋ!", finalAdviceMed: "ਸਾਵਧਾਨ ਰਹੋ।", finalAdviceLow: "ਇਹ ਸੁਰੱਖਿਅਤ ਹੈ।"
+    },
+
+    "or-IN": {
+        logo: "AI ସୁରକ୍ଷା କବଚ", muteOn: "ଭଏସ୍ ଅନ୍", muteOff: "ଭଏସ୍ ବନ୍ଦ",
+        navDetector: "ଠକେଇ ଯାଞ୍ଚ", navHistory: "ଇତିହାସ", navSafety: "ସୁରକ୍ଷା",
+        heroTag: "🛡️ AI ସୁରକ୍ଷା", heroTitle: "ଠକେଇରୁ <span>ସୁରକ୍ଷିତ ରୁହନ୍ତୁ।</span>",
+        heroDesc: "SMS ଏବଂ ଲିଙ୍କ୍ ଯାଞ୍ଚ କରନ୍ତୁ।", detectorTitle: "🔍 ସ୍କାମ୍ ଡିଟେକ୍ଟର",
+        detectorSub: "ମେସେଜ୍ ଦିଅନ୍ତୁ କିମ୍ବା କୁହନ୍ତୁ।", placeholder: "ମେସେଜ୍ ଲେଖନ୍ତୁ ବା କୁହନ୍ତୁ...",
+        analyzeBtn: "🔍 ଯାଞ୍ଚ କରନ୍ତୁ", voiceBtn: "🎙️ କୁହନ୍ତୁ (Voice)", clearBtn: "🧹 ସଫା କରନ୍ତୁ",
+        uploadTitle: "🖼️ ସ୍କ୍ରିନସଟ୍", uploadDesc: "ସ୍କ୍ରିନସଟ୍ ବାଛନ୍ତୁ।", uploadLabel: "📤 ଫଟୋ ବାଛନ୍ତୁ",
+        imageAnalyzeBtn: "🔍 ଫଟୋ ଯାଞ୍ଚ", scoreLabel: "ବିପଦ", reasonsHeading: "💡 କାହିଁକି ସନ୍ଦେହଜନକ?",
+        adviceHeading: "⚠️ ପରାମର୍ଶ", adviceText: "ଲିଙ୍କ୍ କ୍ଲିକ୍ କରନ୍ତୁ ନାହିଁ, OTP ଦିଅନ୍ତୁ ନାହିଁ।",
+        historyTitle: "📋 ଇତିହାସ", historyDesc: "ଯାଞ୍ଚ ତଥ୍ୟ।", clearHistoryBtn: "ସଫା କରନ୍ତୁ",
+        safetyMainTitle: "🛡️ ସୁରକ୍ଷା", safe1Title: "🔐 OTP", safe1Desc: "OTP କାହାକୁ ଦିଅନ୍ତୁ ନାହିଁ।",
+        safe2Title: "🔗 ଲିଙ୍କ୍", safe2Desc: "APK ଡାଉନଲୋଡ୍ କରନ୍ତୁ ନାହିଁ।", safe3Title: "💳 ପେମେଣ୍ଟ", safe3Desc: "ନାମ ଯାଞ୍ଚ କରନ୍ତୁ।",
+        safe4Title: "☎️ କଲ୍", safe4Desc: "ଡରନ୍ତୁ ନାହିଁ।", reportTitle: "🚨 ଠକେଇ?",
+        reportDesc: "1930 ରେ କଲ୍ କରନ୍ତୁ।", reportBtn: "🚨 ରିପୋର୍ଟ (1930)", footerText: "🛡️ <b>AI ଶିଲ୍ଡ</b>",
+        familyBtn: "ପରିବାର", familyAlertBtn: "ହ୍ୱାଟ୍ସଆପ୍ ପଠାନ୍ତୁ",
+        welcomeAudio: "କୁହିବା ପାଇଁ ମାଇକ୍ ଦବାନ୍ତୁ।", listeningText: "🎙️ ଶୁଣୁଛୁ...",
+        riskHigh: "ଅତ୍ୟଧିକ ବିପଦ", riskMed: "ମଧ୍ୟମ ବିପଦ", riskLow: "ସୁରକ୍ଷିତ",
+        prefixRisk: "ବିପଦ ସ୍ତର: ", prefixReason: "କାରଣ: ",
+        finalAdviceHigh: "ସାବଧାନ! ଟଙ୍କା ପଠାନ୍ତୁ ନାହିଁ ଏବଂ OTP ଦିଅନ୍ତୁ ନାହିଁ!", finalAdviceMed: "ସାବଧାନ ରୁହନ୍ତୁ।", finalAdviceLow: "ଏହା ସୁରକ୍ଷିତ।"
+    }
+};
+
+/* =========================================================
+   ALL 11 LANGUAGES REASON MAPPINGS
+========================================================= */
+var REASON_I18N = {
+    "urgent": {
+        "en-IN": "Urgent or threatening language detected",
+        "hi-IN": "तुरंत करने की धमकी या जल्दबाजी कराने वाली भाषा है",
+        "te-IN": "వెంటనే చేయాలని బెదిరించే లేదా తొందరపెట్టే మాటలు ఉన్నాయి",
+        "ta-IN": "அவசரப்படுத்த அல்லது மிரட்டும் வார்த்தைகள் உள்ளன",
+        "kn-IN": "ತಕ್ಷಣ ಮಾಡುವಂತೆ ಬೆದರಿಸುವ ಮಾತುಗಳಿವೆ",
+        "ml-IN": "ഭീഷണിപ്പെടുത്തുന്ന വാക്കുകൾ കണ്ടെത്തി",
+        "bn-IN": "হুমকি বা অবিলম্বে করার চাপ দেওয়া হয়েছে",
+        "mr-IN": "त्वरित करण्यासाठी धमकावणारी भाषा वापरली आहे",
+        "gu-IN": "તરત જ કરવા માટે દબાણ કે ધમકીભરી ભાષા છે",
+        "pa-IN": "ਤੁਰੰਤ ਕਰਨ ਦੀ ਧਮਕੀ ਜਾਂ ਜਲਦਬਾਜ਼ੀ ਵਾਲੇ ਸ਼ਬਦ ਹਨ",
+        "or-IN": "ତୁରନ୍ତ କରିବାକୁ ଧମକ ବା ଚାପ ଦିଆଯାଉଛି"
+    },
+    "otp": {
+        "en-IN": "Sensitive authentication credentials (OTP/PIN/Password) requested",
+        "hi-IN": "आपका गोपनीय OTP, पासवर्ड या बैंक पिन मांगा जा रहा है",
+        "te-IN": "మీ రహస్య OTP, పాస్‌వర్డ్ లేదా బ్యాంక్ పిన్ అడుగుతున్నారు",
+        "ta-IN": "ரகசிய OTP அல்லது வங்கி பின் கேட்கப்படுகிறது",
+        "kn-IN": "ಗೌಪ್ಯ OTP ಅಥವಾ ಬ್ಯಾಂಕ್ ಪಿನ್ ಕೇಳಲಾಗುತ್ತಿದೆ",
+        "ml-IN": "OTP അല്ലെങ്കിൽ ബാങ്ക് പിൻ ആവശ്യപ്പെടുന്നു",
+        "bn-IN": "গোপনীয় OTP বা ব্যাংকের পাসওয়ার্ড চাওয়া হচ্ছে",
+        "mr-IN": "गुप्त OTP किंवा बँक पिन विचारला जात आहे",
+        "gu-IN": "ખાનગી OTP કે બેંક પિન માંગવામાં આવી રહ્યો છે",
+        "pa-IN": "ਗੁਪਤ OTP ਜਾਂ ਬੈਂਕ ਪਿੰਨ ਮੰਗਿਆ ਜਾ ਰਿਹਾ ਹੈ",
+        "or-IN": "ଗୋପନୀୟ OTP ବା ବ୍ୟାଙ୍କ ପିନ୍ ମଗାଯାଉଛି"
+    },
+    "money": {
+        "en-IN": "Money transfer or UPI payment content detected",
+        "hi-IN": "पैसे ट्रांसफर या UPI पेमेंट से जुड़े शब्द मिले हैं",
+        "te-IN": "డబ్బులు బదిలీ లేదా UPI చెల్లింపులకు సంబంధించిన పదాలు ఉన్నాయి",
+        "ta-IN": "பணம் அல்லது UPI கட்டணம் தொடர்பான வார்த்தைகள் உள்ளன",
+        "kn-IN": "ಹಣ ವರ್ಗಾವಣೆ ಅಥವಾ UPI ಪಾವತಿಗೆ ಸಂಬಂಧಿಸಿದ ಪದಗಳಿವೆ",
+        "ml-IN": "പണം കൈമാറ്റവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ",
+        "bn-IN": "টাকা পাঠানো বা UPI লেনদেনের বিষয় রয়েছে",
+        "mr-IN": "पैसे पाठवणे किंवा UPI व्यवहाराचे शब्द आढळले",
+        "gu-IN": "પૈસા મોકલવા કે UPI પેમેન્ટ સંબંધિત લખાણ છે",
+        "pa-IN": "ਪੈਸੇ ਭੇਜਣ ਜਾਂ UPI ਭੁਗਤਾਨ ਸੰਬੰਧੀ ਗੱਲ ਹੈ",
+        "or-IN": "ଟଙ୍କା ପଠାଇବା ବା UPI ସମ୍ପର୍କିତ ଶବ୍ଦ ଅଛି"
+    },
+    "link": {
+        "en-IN": "Suspicious short link or APK application download detected",
+        "hi-IN": "संदिग्ध लिंक या APK ऐप डाउनलोड करने को कहा गया है",
+        "te-IN": "అనుమానాస్పద లింక్ లేదా APK యాప్ డౌన్‌లోడ్ చేయమని ఉంది",
+        "ta-IN": "சந்தேகத்திற்குரிய லிங்க் அல்லது APK ஆப் பதிவிறக்கக் கூறுகிறது",
+        "kn-IN": "ಅನುಮಾನಾಸ್ಪದ ಲಿಂಕ್ ಅಥವಾ APK ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಹೇಳಲಾಗಿದೆ",
+        "ml-IN": "വ്യാജ ലിങ്ക് അല്ലെങ്കിൽ APK ആപ്പ് കണ്ടെത്തി",
+        "bn-IN": "সন্দেহজনক লিংক বা ক্ষতিকারক APK অ্যাপ রয়েছে",
+        "mr-IN": "संशयास्पद लिंक किंवा APK ॲप डाउनलोड करण्यास सांगितले आहे",
+        "gu-IN": "શંકાસ્પદ લિંક કે APK એપ ડાઉનલોડ કરવાનું કહેવાયું છે",
+        "pa-IN": "ਸ਼ੱਕੀ ਲਿੰਕ ਜਾਂ APK ਐਪ ਡਾਊਨਲੋਡ ਕਰਨ ਲਈ ਕਿਹਾ ਗਿਆ ਹੈ",
+        "or-IN": "ସନ୍ଦେହଜନକ ଲିଙ୍କ୍ ବା APK ଆପ୍ ଡାଉନଲୋଡ୍ କରିବାକୁ କୁହାଯାଇଛି"
+    },
+    "police": {
+        "en-IN": "Fake Digital Arrest or law enforcement authority impersonation detected",
+        "hi-IN": "फर्जी डिजिटल अरेस्ट या पुलिस और CBI के नाम पर डराया जा रहा है",
+        "te-IN": "నకిలీ డిజిటల్ అరెస్ట్ లేదా పోలీస్ మరియు CBI పేరుతో భయపెడుతున్నారు",
+        "ta-IN": "போலி காவல் துறை அல்லது டிஜிட்டல் அரெஸ்ட் மிரட்டல் உள்ளது",
+        "kn-IN": "ನಕಲಿ ಪೊಲೀಸ್ ಅಥವಾ ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಹೆಸರಿನಲ್ಲಿ ಬೆದರಿಸಲಾಗುತ್ತಿದೆ",
+        "ml-IN": "വ്യാജ പോലീസ് അല്ലെങ്കിൽ ഡിജിറ്റൽ അറസ്റ്റ് ഭീഷണി",
+        "bn-IN": "ভুয়া ডিজিটাল অ্যারেস্ট বা পুলিশের ভয় দেখানো হচ্ছে",
+        "mr-IN": "खोटे डिजिटल अरेस्ट किंवा पोलिसांच्या नावाने भीती दाखवली जात आहे",
+        "gu-IN": "ખોટી ડિજિટલ અરેસ્ટ કે પોલીસના નામે ડરાવવામાં આવી રહ્યા છે",
+        "pa-IN": "ਨਕਲੀ ਡਿਜੀਟਲ ਅਰੈਸਟ ਜਾਂ ਪੁਲਿਸ ਦੇ ਨਾਮ 'ਤੇ ਡਰਾਇਆ ਜਾ ਰਿਹਾ ਹੈ",
+        "or-IN": "ନକଲି ଡିଜିଟାଲ୍ ଆରେଷ୍ଟ ବା ପୋଲିସ ନାମରେ ଡରାଯାଉଛି"
+    },
+    "safe": {
+        "en-IN": "No major scam patterns or indicators detected",
+        "hi-IN": "कोई भी धोखाधड़ी या खतरे के संकेत नहीं मिले हैं",
+        "te-IN": "ఎటువంటి మోసపూరిత పదాలు లేదా ప్రమాద సంకేతాలు కనిపించలేదు",
+        "ta-IN": "எந்தவித மோசடி அறிகுறிகளும் கண்டறியப்படவில்லை",
+        "kn-IN": "ಯಾವುದೇ ವಂಚನೆಯ ಸೂಚನೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
+        "ml-IN": "തട്ടിപ്പ് സൂചനകൾ ഒന്നുമಿಲ್ಲ",
+        "bn-IN": "কোনো প্রতারণার লক্ষণ পাওয়া যায়নি",
+        "mr-IN": "कोणतेही फसवणुकीचे संकेत आढळले नाहीत",
+        "gu-IN": "કોઈ છેતરપિંડીના સંકેત મળ્યા નથી",
+        "pa-IN": "ਕੋਈ ਧੋਖਾਧੜੀ ਵਾਲੇ ਸੰਕੇਤ ਨਹੀਂ ਮਿਲੇ",
+        "or-IN": "କୌଣସି ଠକେଇର ସଙ୍କେତ ମିଳିନାହିଁ"
+    }
+};
+
+/* =========================================================
+   TEXT-TO-SPEECH (TTS) IN EXACT LOCAL LANGUAGE
+========================================================= */
+function speakVoice(text){
+    if(isMuted) return;
+    if(!('speechSynthesis' in window)) return;
+
+    try {
+        window.speechSynthesis.cancel();
+
+        setTimeout(function(){
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.lang = currentLang;
+            utter.rate = 0.9;
+            utter.pitch = 1.0;
+
+            if(availableVoices.length === 0){
+                availableVoices = window.speechSynthesis.getVoices();
+            }
+
+            var langPrefix = currentLang.split('-')[0].toLowerCase();
+            var matchedVoice = availableVoices.find(function(v){
+                return v.lang && (v.lang.toLowerCase() === currentLang.toLowerCase() || v.lang.toLowerCase().startsWith(langPrefix));
+            });
+
+            if(matchedVoice){
+                utter.voice = matchedVoice;
+            }
+
+            if(window.speechSynthesis.paused){
+                window.speechSynthesis.resume();
+            }
+
+            window.speechSynthesis.speak(utter);
+        }, 60);
+    } catch(e){
+        console.error("TTS error:", e);
+    }
+}
+
+/* =========================
+   SPEECH RECOGNITION (VOICE COMMANDER)
+========================= */
+function startVoiceCheck(){
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SpeechRec){
+        alert("🎙️ Voice input is supported in Google Chrome, Edge, and Android Chrome.");
+        return;
+    }
+
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    try {
+        if(recognition){
+            try { recognition.abort(); } catch(e){}
+        }
+
+        recognition = new SpeechRec();
+        recognition.lang = currentLang;
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        var vBtn = document.getElementById("voiceBtn");
+        var msgBox = document.getElementById("message");
+        var dict = I18N[currentLang] || I18N["en-IN"];
+
+        recognition.onstart = function(){
+            if(vBtn) vBtn.classList.add("listening");
+            msgBox.placeholder = dict.listeningText || "🎙️ Listening... Speak now.";
+        };
+
+        recognition.onresult = function(event){
+            if(event.results && event.results[0] && event.results[0][0]){
+                var spokenText = event.results[0][0].transcript;
+                msgBox.value = spokenText;
+                analyzeMessage();
+            }
+        };
+
+        recognition.onend = function(){
+            if(vBtn) vBtn.classList.remove("listening");
+        };
+
+        recognition.onerror = function(){
+            if(vBtn) vBtn.classList.remove("listening");
+            msgBox.placeholder = dict.placeholder;
+        };
+
+        recognition.start();
+    } catch(err){
+        console.error("Voice start error:", err);
+    }
+}
+
+// Shortcuts for Voice (Ctrl + M)
+document.addEventListener("keydown", function(e){
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "m"){
+        e.preventDefault();
+        startVoiceCheck();
+    }
+});
+
+/* =========================================================
+   👨‍👩‍👧 TRUSTED FAMILY CONTACT & WHATSAPP SOS
+========================================================= */
+function setupFamilyContact(){
+    var saved = localStorage.getItem(familyKey) || "";
+    var phone = prompt("👨‍👩‍👧 Enter Trusted Family Phone Number with Country Code (e.g. 919876543210):", saved);
+    if(phone && phone.trim() !== ""){
+        localStorage.setItem(familyKey, phone.trim().replace(/\D/g,''));
+        alert("✅ Trusted Family Contact saved successfully!");
+    }
+}
+
+function sendFamilyWhatsAppAlert(){
+    var phone = localStorage.getItem(familyKey);
+    if(!phone){
+        setupFamilyContact();
+        phone = localStorage.getItem(familyKey);
+        if(!phone) return;
+    }
+
+    var snippet = message.value.substring(0, 100);
+    var alertMsg = "🚨 AI SHIELD EMERGENCY ALERT: High-risk scam (" + lastScore + "% risk) detected on my device!\n\nMessage details: \"" + snippet + "\"\n\nPlease check on me immediately!";
+    var url = "https://api.whatsapp.com/send?phone=" + phone + "&text=" + encodeURIComponent(alertMsg);
+    window.open(url, "_blank");
+}
+
+/* =========================================================
+   MUTE / UNMUTE TOGGLE
+========================================================= */
+function toggleMute(){
+    isMuted = !isMuted;
+    var dict = I18N[currentLang] || I18N["en-IN"];
+    var icon = document.getElementById("muteIcon");
+    var text = document.getElementById("muteText");
+
+    if(isMuted){
+        icon.innerText = "🔇";
+        text.innerText = dict.muteOff;
+        if("speechSynthesis" in window) window.speechSynthesis.cancel();
+    } else {
+        icon.innerText = "🔊";
+        text.innerText = dict.muteOn;
+        speakVoice("Voice unmuted.");
+    }
+}
+
+/* =========================================================
+   CHANGE LANGUAGE (100% SCRIPT SWITCHER)
+========================================================= */
+function changeLanguage(langCode, shouldSpeak){
+    currentLang = langCode;
+    var dict = I18N[langCode] || I18N["en-IN"];
+
+    document.getElementById("logoText").innerText = dict.logo;
+    document.getElementById("muteText").innerText = isMuted ? dict.muteOff : dict.muteOn;
+    document.getElementById("navDetector").innerText = dict.navDetector;
+    document.getElementById("navHistory").innerText = dict.navHistory;
+    document.getElementById("navSafety").innerText = dict.navSafety;
+    document.getElementById("heroTag").innerText = dict.heroTag;
+    document.getElementById("heroTitle").innerHTML = dict.heroTitle;
+    document.getElementById("heroDesc").innerText = dict.heroDesc;
+    document.getElementById("detectorTitle").innerText = dict.detectorTitle;
+    document.getElementById("detectorSub").innerText = dict.detectorSub;
+    document.getElementById("message").placeholder = dict.placeholder;
+    document.getElementById("analyzeBtn").innerText = dict.analyzeBtn;
+    document.getElementById("voiceBtnLabel").innerText = dict.voiceBtn.replace("🎙️ ", "");
+    document.getElementById("clearBtn").innerText = dict.clearBtn;
+    document.getElementById("uploadTitle").innerText = dict.uploadTitle;
+    document.getElementById("uploadDesc").innerText = dict.uploadDesc;
+    document.getElementById("uploadLabel").innerText = dict.uploadLabel;
+    document.getElementById("imageAnalyze").innerText = dict.imageAnalyzeBtn;
+    document.getElementById("scoreLabel").innerText = dict.scoreLabel;
+    document.getElementById("reasonsHeading").innerText = dict.reasonsHeading;
+    document.getElementById("adviceHeading").innerText = dict.adviceHeading;
+    document.getElementById("adviceText").innerText = dict.adviceText;
+    document.getElementById("familyBtnText").innerText = dict.familyBtn || "Family";
+    document.getElementById("familyAlertBtnText").innerText = dict.familyAlertBtn || "Send WhatsApp Alert to Family";
+    document.getElementById("historyTitle").innerText = dict.historyTitle;
+    document.getElementById("historyDesc").innerText = dict.historyDesc;
+    document.getElementById("clearHistory").innerText = dict.clearHistoryBtn;
+    document.getElementById("safetyMainTitle").innerText = dict.safetyMainTitle;
+    document.getElementById("safe1Title").innerText = dict.safe1Title;
+    document.getElementById("safe1Desc").innerText = dict.safe1Desc;
+    document.getElementById("safe2Title").innerText = dict.safe2Title;
+    document.getElementById("safe2Desc").innerText = dict.safe2Desc;
+    document.getElementById("safe3Title").innerText = dict.safe3Title;
+    document.getElementById("safe3Desc").innerText = dict.safe3Desc;
+    document.getElementById("safe4Title").innerText = dict.safe4Title;
+    document.getElementById("safe4Desc").innerText = dict.safe4Desc;
+    document.getElementById("reportTitle").innerText = dict.reportTitle;
+    document.getElementById("reportDesc").innerText = dict.reportDesc;
+    document.getElementById("reportBtn").innerText = dict.reportBtn;
+    document.getElementById("footerText").innerHTML = dict.footerText;
+
+    if(shouldSpeak){
+        speakVoice(dict.welcomeAudio);
+    }
+}
+
+/* =========================================================
+   SCAM TYPE SELECTION
+========================================================= */
+var typeButtons = document.querySelectorAll(".type");
+typeButtons.forEach(function(button){
+    button.addEventListener("click", function(){
+        typeButtons.forEach(function(item){ item.classList.remove("active"); });
+        button.classList.add("active");
+        selectedType = button.getAttribute("data-type");
+    });
+});
+
+/* =========================================================
+   SCAM DETECTION & LOCALIZED VOICE OUTPUT
+========================================================= */
+function analyzeMessage(){
+    var text = message.value.trim().toLowerCase();
+
+    if(text === ""){
+        alert("⚠️ Please enter, paste, or speak a message first.");
+        message.focus();
+        return;
+    }
+
+    var score = 0;
+    var detectedKeys = [];
+
+    // Urgency
+    if(
+        text.includes("urgent") || text.includes("immediately") || text.includes("act now") ||
+        text.includes("blocked") || text.includes("suspended") || text.includes("expire") ||
+        text.includes("last warning") || text.includes("within 24 hours") || text.includes("tonight at")
+    ){
+        score += 25;
+        detectedKeys.push("urgent");
+    }
+
+    // OTP & Credentials
+    if(
+        text.includes("otp") || text.includes("password") || text.includes("pin") ||
+        text.includes("cvv") || text.includes("bank") || text.includes("account") ||
+        text.includes("aadhaar") || text.includes("pan") || text.includes("login") ||
+        text.includes("net banking")
+    ){
+        score += 30;
+        detectedKeys.push("otp");
+    }
+
+    // Money / UPI
+    if(
+        text.includes("payment") || text.includes("upi") || text.includes("refund") ||
+        text.includes("prize") || text.includes("lottery") || text.includes("reward") ||
+        text.includes("money") || text.includes("cash") || text.includes("₹") || text.includes("rs ")
+    ){
+        score += 20;
+        detectedKeys.push("money");
+    }
+
+    // Suspicious Links & APKs
+    if(
+        text.includes("http://") || text.includes("https://") || text.includes("bit.ly") ||
+        text.includes("tinyurl") || text.includes(".xyz") || text.includes(".top") ||
+        text.includes(".click") || text.includes(".apk") || text.includes("anydesk") ||
+        text.includes("quicksupport")
+    ){
+        score += 30;
+        detectedKeys.push("link");
+    }
+
+    // Digital Arrest / Police / CBI
+    if(
+        text.includes("police") || text.includes("cbi") || text.includes("customs") ||
+        text.includes("digital arrest") || text.includes("narcotics") || text.includes("court")
+    ){
+        score += 40;
+        detectedKeys.push("police");
+    }
+
+    if(score > 100) score = 100;
+    if(detectedKeys.length === 0){
+        score = 10;
+        detectedKeys.push("safe");
+    }
+
+    // Build Localized Reasons
+    var localizedReasons = [];
+    detectedKeys.forEach(function(key){
+        var map = REASON_I18N[key];
+        if(map){
+            var rText = map[currentLang] || map["en-IN"];
+            localizedReasons.push(rText);
+        }
+    });
+
+    lastScore = score;
+    lastReasons = localizedReasons;
+
+    showResult(score, localizedReasons);
+    saveHistory(selectedType, score);
+
+    // Speak Spoken Risk & Reasons in native dialect
+    setTimeout(function(){
+        var dict = I18N[currentLang] || I18N["en-IN"];
+        var riskLabel = dict.riskLow;
+        var finalAdvice = dict.finalAdviceLow;
+
+        if(score > 60){
+            riskLabel = dict.riskHigh;
+            finalAdvice = dict.finalAdviceHigh;
+            if("vibrate" in navigator) navigator.vibrate([300, 100, 300, 100, 500]);
+        } else if(score > 30){
+            riskLabel = dict.riskMed;
+            finalAdvice = dict.finalAdviceMed;
+            if("vibrate" in navigator) navigator.vibrate([200, 100, 200]);
+        }
+
+        var speechSentence = dict.prefixRisk + riskLabel + " (" + score + "%). " +
+                             dict.prefixReason + localizedReasons.join(". ") + ". " +
+                             finalAdvice;
+
+        speakVoice(speechSentence);
+    }, 150);
+}
+
+/* =========================
+   SHOW RESULT IN UI
+========================= */
+function showResult(score, reasons){
+    result.style.display = "block";
+    document.getElementById("score").textContent = score + "%";
+    document.getElementById("bar").style.width = score + "%";
+
+    var title = document.getElementById("riskTitle");
+    var circle = document.getElementById("circle");
+    var bar = document.getElementById("bar");
+    var description = document.getElementById("description");
+
+    if(score <= 30){
+        title.textContent = "LOW RISK";
+        title.style.color = "#2e8b57";
+        circle.style.borderColor = "#2e8b57";
+        bar.style.background = "#2e8b57";
+        description.textContent = "Low scam probability. Still verify the sender before taking action.";
+    } else if(score <= 60){
+        title.textContent = "MEDIUM RISK";
+        title.style.color = "#e67e22";
+        circle.style.borderColor = "#e67e22";
+        bar.style.background = "#e67e22";
+        description.textContent = "Some suspicious indicators were detected. Verify carefully before responding.";
+    } else {
+        title.textContent = "HIGH RISK";
+        title.style.color = "#e53935";
+        circle.style.borderColor = "#e53935";
+        bar.style.background = "#e53935";
+        description.textContent = "High scam probability! Do not click links, send money or share personal information.";
+    }
+
+    var reasonList = document.getElementById("reasons");
+    reasonList.innerHTML = "";
+    reasons.forEach(function(reason){
+        var li = document.createElement("li");
+        li.textContent = "⚠️ " + reason;
+        reasonList.appendChild(li);
+    });
+
+    result.scrollIntoView({ behavior:"smooth" });
+}
+
+/* =========================
+   OCR SCREENSHOT
+========================= */
+document.getElementById("imageInput").addEventListener("change", function(){
+    var file = this.files[0];
+    if(!file) return;
+
+    var reader = new FileReader();
+    reader.onload = function(event){
+        document.getElementById("preview").innerHTML = "<img src='" + event.target.result + "' alt='Uploaded Screenshot'>";
+        document.getElementById("imageAnalyze").style.display = "inline-block";
+
+        if(window.Tesseract){
+            Tesseract.recognize(event.target.result, "eng", {}).then(function(res){
+                if(res.data && res.data.text){
+                    message.value = res.data.text.trim();
+                    analyzeMessage();
+                }
+            }).catch(function(){
+                analyzeMessage();
+            });
+        }
+    };
+    reader.readAsDataURL(file);
+});
+
+/* =========================
+   CLEAR ALL
+========================= */
+function clearAll(){
+    message.value = "";
+    result.style.display = "none";
+    document.getElementById("preview").innerHTML = "";
+    document.getElementById("imageAnalyze").style.display = "none";
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+    message.focus();
+}
+
+/* =========================
+   HISTORY
+========================= */
+function saveHistory(type, score){
+    var history = [];
+    try{ history = JSON.parse(localStorage.getItem(historyKey)) || []; } catch(e){}
+    history.unshift({ type: type, score: score, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+    history = history.slice(0, 10);
+    try { localStorage.setItem(historyKey, JSON.stringify(history)); } catch(e){}
+    displayHistory();
+}
+
+function displayHistory(){
+    var box = document.getElementById("historyList");
+    var history = [];
+    try{ history = JSON.parse(localStorage.getItem(historyKey)) || []; } catch(e){}
+    box.innerHTML = "";
+    if(history.length === 0){
+        box.innerHTML = "<p style='color:#777'>No scans yet.</p>";
+        return;
+    }
+    history.forEach(function(item){
+        var div = document.createElement("div");
+        div.className = "history-item";
+        var color = item.score > 60 ? "#e53935" : (item.score > 30 ? "#e67e22" : "#2e8b57");
+        div.innerHTML = "<span>🔍 " + item.type + "<br><small>" + item.time + "</small></span>" +
+                        "<strong style='color:" + color + "'>" + item.score + "%</strong>";
+        box.appendChild(div);
+    });
+}
+
+function clearHistoryAction(){
+    try { localStorage.removeItem(historyKey); } catch(e){}
+    displayHistory();
+}
+
+/* =========================
+   REPORT TO 1930
+========================= */
+function reportTo1930(){
+    var confirmed = confirm("🚨 Do you want to call the National Cyber Crime Helpline (1930) and report this scam?");
+    if(confirmed){
+        window.location.href = "tel:1930";
+    }
+}
+
+// Default on App Startup: English (user selects other languages when desired)
+changeLanguage("en-IN", false);
+displayHistory();
+</script>
+
+</body>
+</html>
